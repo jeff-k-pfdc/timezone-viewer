@@ -86,26 +86,26 @@ class TimezoneViewerApp:
         style.configure(
             "HeaderDate.TLabel",
             background=self.BG,
-            foreground="#000000",
-            font=("Segoe UI", 18, "bold"),
+            foreground=self.MUTED,
+            font=("Segoe UI", 11),
         )
         style.configure(
             "HeaderTime.TLabel",
             background=self.BG,
-            foreground="#000000",
-            font=("Segoe UI", 13, "bold"),
+            foreground=self.TEXT,
+            font=("Segoe UI", 26, "bold"),
         )
         style.configure(
             "CardEyebrow.TLabel",
             background=self.SURFACE,
             foreground="#2563EB",
-            font=("Segoe UI", 18, "bold"),
+            font=("Segoe UI", 11, "bold"),
         )
         style.configure(
             "CardZone.TLabel",
             background=self.SURFACE,
             foreground=self.TEXT,
-            font=("Segoe UI", 16, "bold"),
+            font=("Segoe UI", 12, "bold"),
         )
         style.configure(
             "CardOffset.TLabel",
@@ -117,7 +117,7 @@ class TimezoneViewerApp:
             "CardTime.TLabel",
             background=self.SURFACE,
             foreground=self.TEXT,
-            font=("Segoe UI", 14, "bold"),
+            font=("Segoe UI", 22, "bold"),
         )
         style.configure(
             "CardDate.TLabel",
@@ -184,7 +184,7 @@ class TimezoneViewerApp:
             "AmericaCardTitle.TLabel",
             background=self.SURFACE,
             foreground=self.TEXT,
-            font=("Segoe UI", 20, "bold"),
+            font=("Segoe UI", 14, "bold"),
         )
         style.configure(
             "AmericaCardZone.TLabel",
@@ -196,7 +196,7 @@ class TimezoneViewerApp:
             "AmericaCardTime.TLabel",
             background=self.SURFACE,
             foreground=self.TEXT,
-            font=("Segoe UI", 19, "bold"),
+            font=("Segoe UI", 24, "bold"),
         )
         style.configure(
             "AmericaCardMeta.TLabel",
@@ -252,9 +252,9 @@ class TimezoneViewerApp:
         header_right.pack(side="right", anchor="e")
 
         self.header_time_label = ttk.Label(header_right, text="", style="HeaderTime.TLabel")
-        self.header_time_label.pack(anchor="e", pady=(2, 0))
+        self.header_time_label.pack(anchor="e", pady=(0, 0))
         self.header_date_label = ttk.Label(header_right, text="", style="HeaderDate.TLabel")
-        self.header_date_label.pack(anchor="e", pady=(4, 0))
+        self.header_date_label.pack(anchor="e", pady=(2, 0))
 
         self.view_buttons_container = tk.Frame(header_left, bg=self.BG, highlightthickness=1, highlightbackground=self.BORDER)
         self.view_buttons_container.pack(anchor="w", pady=(10, 0))
