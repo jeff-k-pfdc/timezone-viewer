@@ -1,4 +1,0 @@
-This is a timezone viewing app. It comes with a search and a general view. new updates coming soon.
-
-Whenever you update, you must run 
-py -m PyInstaller --noconfirm --windowed --onefile --name "Time Zone Viewer" main.py
