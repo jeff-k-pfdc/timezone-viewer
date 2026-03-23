@@ -1,35 +1,47 @@
-## Time Zone Viewer
+# Time Zone Viewer
 
-Desktop app (Tkinter) for viewing live time zone information.
+A clean desktop app (Tkinter) for viewing live time zone information.
 
-### What it does
-- Shows live clocks for Mountain, Central, and Eastern time on the home view.
-- Includes searchable time zone lookup (city, state, abbreviation, or IANA zone).
-- Provides a North America list view of major time zones.
-- Refreshes displayed times every second.
+---
 
-### Project files
-- `main.py` - entry point that starts the UI.
-- `ui.py` - Tkinter layout, view switching, search interactions, and live refresh loop.
-- `timezone_utils.py` - time zone formatting, lookup logic, and suggestion data.
-- `timezone_data.py` - US city/state/abbreviation mappings.
+## Features
 
-### Requirements
-- Python 3.11+ (for `zoneinfo`)
+- Live clocks for **Mountain**, **Central**, and **Eastern** time.
+- Fast search by city, state, abbreviation, or IANA time zone.
+- North America list view with key time zones.
+- Automatic refresh every second.
+
+## Tech Stack
+
+- Python 3.11+
+- Tkinter (built in)
+- `zoneinfo` (standard library)
 - `tzlocal`
-- `tzdata` (recommended for consistent zone database availability)
+- `tzdata` (recommended for reliable zone database support)
+
+## Quick Start
 
 Install dependencies:
+
 ```bash
 py -m pip install tzlocal tzdata
 ```
 
-### Run locally
+Run the app:
+
 ```bash
 py main.py
 ```
 
-### Build executable (Windows)
+## Build (Windows Executable)
+
 ```bash
 py -m PyInstaller --noconfirm --windowed --onefile --name "Time Zone Viewer" main.py
 ```
+
+## Project Structure
+
+- `main.py` - Application entry point.
+- `ui.py` - UI layout, view switching, search interaction, and live refresh loop.
+- `timezone_utils.py` - Formatting, lookup logic, and suggestion generation.
+- `timezone_data.py` - US city/state/abbreviation mappings.
