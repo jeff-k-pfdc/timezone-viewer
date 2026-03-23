@@ -9,6 +9,16 @@ from tzlocal import get_localzone_name
 
 from timezone_data import US_STATE_TIMEZONES, US_STATE_ABBREVIATIONS, US_CITY_TIMEZONES
 
+NORTH_AMERICA_CORE_ZONES: tuple[tuple[str, str], ...] = (
+    ("Hawaii", "Pacific/Honolulu"),
+    ("Alaska", "America/Anchorage"),
+    ("Pacific", "America/Los_Angeles"),
+    ("Mountain", "America/Denver"),
+    ("Central", "America/Chicago"),
+    ("Eastern", "America/New_York"),
+    ("Atlantic", "America/Halifax"),
+)
+
 
 def normalize_text(text: str) -> str:
     return " ".join(
@@ -124,6 +134,24 @@ def build_worldwide_suggestions() -> list[str]:
             suggestions.add(part)
 
     return sorted(suggestions, key=str.lower)
+
+
+def get_north_america_timezones_snapshot() -> list[dict]:
+    now_utc = datetime.now(get_zoneinfo("UTC"))
+    items = []
+    for label, zone in NORTH_AMERICA_CORE_ZONES:
+        dt = now_utc.astimezone(get_zoneinfo(zone))
+        items.append(
+            {
+                "label": label,
+                "zone": zone,
+                "time": dt.strftime("%I:%M:%S %p").lstrip("0"),
+                "sort_key": (dt.utcoffset().total_seconds(), zone.lower()),
+            }
+        )
+
+    items.sort(key=lambda item: item["sort_key"])
+    return items
 
 
 def find_timezone(query: str):

@@ -8,6 +8,7 @@ from timezone_utils import (
     format_zone_display,
     get_local_time_info,
     build_worldwide_suggestions,
+    get_north_america_timezones_snapshot,
 )
 
 
@@ -38,7 +39,6 @@ class TimezoneViewerApp:
         self.displayed_suggestions = []
         self.active_search_timezone = None
         self.active_search_label = ""
-        self.search_section_hidden = False
         self.current_view = "home"
         self.america_card_widgets = []
         self.america_items_cache = []
@@ -472,29 +472,7 @@ class TimezoneViewerApp:
             self._apply_responsive_layout()
 
     def _get_america_timezones(self):
-        core_zones = [
-            ("Hawaii", "Pacific/Honolulu"),
-            ("Alaska", "America/Anchorage"),
-            ("Pacific", "America/Los_Angeles"),
-            ("Mountain", "America/Denver"),
-            ("Central", "America/Chicago"),
-            ("Eastern", "America/New_York"),
-            ("Atlantic", "America/Halifax"),
-        ]
-
-        now_utc = datetime.now(ZoneInfo("UTC"))
-        items = []
-        for label, zone in core_zones:
-            dt = now_utc.astimezone(ZoneInfo(zone))
-            items.append({
-                "label": label,
-                "zone": zone,
-                "time": dt.strftime("%I:%M:%S %p").lstrip("0"),
-                "sort_key": (dt.utcoffset().total_seconds(), zone.lower()),
-            })
-
-        items.sort(key=lambda item: item["sort_key"])
-        return items
+        return get_north_america_timezones_snapshot()
 
     def _ensure_america_cards(self):
         if self._america_cards_built:
@@ -984,14 +962,7 @@ class TimezoneViewerApp:
         pass
 
     def _search_from_button(self):
-        popup_visible = (
-            self.suggestion_popup is not None
-            and self.suggestion_popup.winfo_exists()
-            and self.suggestion_popup.state() != "withdrawn"
-            and self.suggestion_listbox is not None
-            and self.suggestion_listbox.size() > 0
-        )
-        if popup_visible and self.suggestion_listbox.curselection():
+        if self._has_visible_suggestions() and self.suggestion_listbox.curselection():
             self._commit_suggestion_selection()
         else:
             self.search_timezone()
@@ -1036,14 +1007,7 @@ class TimezoneViewerApp:
         )
 
     def on_enter(self, event=None):
-        popup_visible = (
-            self.suggestion_popup is not None
-            and self.suggestion_popup.winfo_exists()
-            and self.suggestion_popup.state() != "withdrawn"
-            and self.suggestion_listbox is not None
-            and self.suggestion_listbox.size() > 0
-        )
-        if popup_visible:
+        if self._has_visible_suggestions():
             if not self.suggestion_listbox.curselection():
                 self._select_suggestion_index(0)
             self._commit_suggestion_selection()
@@ -1052,8 +1016,12 @@ class TimezoneViewerApp:
             self._hide_suggestions()
         return "break"
 
+    def _has_visible_suggestions(self):
+        return (
+            self.suggestion_popup is not None
+            and self.suggestion_popup.winfo_exists()
+            and self.suggestion_popup.state() != "withdrawn"
+            and self.suggestion_listbox is not None
+            and self.suggestion_listbox.size() > 0
+        )
 
-if __name__ == "__main__":
-    root = tk.Tk()
-    app = TimezoneViewerApp(root)
-    root.mainloop()
